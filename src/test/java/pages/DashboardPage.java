@@ -1,0 +1,32 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import utils.WaitUtils;
+
+public class DashboardPage {
+
+        private WebDriver driver;
+        private WaitUtils waitUtils;
+
+        // -----------Constructor-------
+    
+
+        public DashboardPage(WebDriver driver){
+            this.driver = driver;
+            this.waitUtils = new WaitUtils(driver);
+        }
+
+        //-------Locator for workflow button--------
+    private By WorkflowsButton = By.xpath("//p[@class='mantine-focus-auto m_b6d8b162 mantine-Text-root' and text()= 'Workflows']");
+
+        //------------Action method---------------
+
+    public void ClickWorkflows(){
+        waitUtils.clickWhenReady(WorkflowsButton);
+    }
+    }
+
+
+
+
