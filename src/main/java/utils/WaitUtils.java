@@ -1,4 +1,7 @@
 package utils;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -10,70 +13,123 @@ import java.util.List;
 
 public class WaitUtils {
 
-    private WebDriver driver;
-    private WebDriverWait wait;
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     public WaitUtils(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
-    // Wait for visibility
     public WebElement waitForVisibility(By locator) {
+
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    // Wait for clickability
     public WebElement waitForClickability(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
-    // Wait for presence in DOM (even if not visible)
     public WebElement waitForPresence(By locator) {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    // Wait for element to disappear (e.g., loader)
     public boolean waitForInvisibility(By locator) {
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
-    // Wait for specific text in element
     public boolean waitForText(By locator, String text) {
         return wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
     }
 
-    // Wait for a list of elements to appear (e.g., dropdown list)
     public List<WebElement> waitForAllVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
-    // Wait for page load complete
     public void waitForPageLoadComplete() {
-        new WebDriverWait(driver, Duration.ofSeconds(10)).until(
+        new WebDriverWait(driver, Duration.ofSeconds(20)).until(
                 webDriver -> ((JavascriptExecutor) webDriver)
                         .executeScript("return document.readyState").equals("complete"));
     }
 
-    // Wait and retry sending keys (for dynamic inputs)
     public void sendKeysWhenReady(By locator, String text) {
-        WebElement input = waitForClickability(locator);
+        waitForClickability(locator);
+        WebElement input = driver.findElement(locator); // fresh element
         input.clear();
         input.sendKeys(text);
     }
 
-
-    // Wait and click method (safe click)
     public void clickWhenReady(By locator) {
-        WebElement element = waitForClickability(locator);
-        element.click();
+        waitForClickability(locator);
+        driver.findElement(locator).click(); // fresh element
     }
 
-    public WebElement waitForElementToBeClickable(By locator) {
-        return wait.until(ExpectedConditions.elementToBeClickable(locator));
+//    public class ReportManager {
+//        private static ExtentReports extent;
+//        @Getter
+//        private static ExtentTest test;
+//
+//        public static ExtentReports getInstance() {
+//            if (extent == null) {
+//                ExtentSparkReporter spark = new ExtentSparkReporter("reports/Extentreport.html");
+//                // create config object
+//                com.aventstack.extentreports.reporter.configuration.ExtentSparkReporterConfig config = spark.config();
+//
+//                // set properties
+//                config.setDocumentTitle("Automation Report");
+//                config.setReportName("Workflow Automation Test Report");
+//
+//
+//                extent = new ExtentReports();
+//                extent.attachReporter(spark);
+//            }
+//            return extent;
+//        }
+//
+//        public static ExtentTest createTest(String testName) {
+//            test = getInstance().createTest(testName);
+//            return test;
+//        }
+//        public static ExtentTest getTest() {
+//            if (test == null) {
+//                throw new IllegalStateException("ExtentTest not initialized. Call ReportManager.createTest() first.");
+//            }
+//            return test;
+//        }
+//
+//    }
+
+    public class ReportManager {
+        private static ExtentReports extent;
+        private static ExtentTest test;
+
+        public static ExtentReports getInstance() {
+            if (extent == null) {
+                ExtentSparkReporter spark = new ExtentSparkReporter("reports/ExtentReport.html");
+                spark.config().setDocumentTitle("Automation Report");
+                spark.config().setReportName("Workflow Automation Test Report");
+                extent = new ExtentReports();
+                extent.attachReporter(spark);
+            }
+            return extent;
+        }
+
+        public static void createTest(String testName) {
+            test = getInstance().createTest(testName);
+        }
+
+        public static ExtentTest getTest() {
+            if (test == null){
+                test = getInstance().createTest("DefaultTest");
+            }
+            return test;
+        }
     }
 
-    public WebElement until(ExpectedCondition<WebElement> webElementExpectedCondition) {
-        return null;
+
+    public WebElement until(ExpectedCondition<WebElement> condition) {
+
+            return wait.until(condition);
+        }
     }
-}
+

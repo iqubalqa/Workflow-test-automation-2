@@ -1,6 +1,4 @@
 package pages;
-
-import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -8,8 +6,8 @@ import utils.WaitUtils;
 
 public class LoginPage {
 
-    private WebDriver driver;
-    private WaitUtils waitUtils;
+    private final WebDriver driver;
+    private WaitUtils wait;
 
 
     // === Locators (replace with real ones if different) ===
@@ -27,34 +25,35 @@ public class LoginPage {
     // === Constructor ===
     public LoginPage(WebDriver driver) {
         this.driver = driver;
-        this.waitUtils = new WaitUtils(driver);
+        this.wait = new WaitUtils(driver);
     }
 
 //         === Page Actions ===
 
     public void enterUsername(String username) {
-        waitUtils.sendKeysWhenReady(usernameInput, username);
+        wait.sendKeysWhenReady(usernameInput, username);
     }
 
     public void enterPassword(String password) {
-        waitUtils.sendKeysWhenReady(passwordInput, password);
+        wait.sendKeysWhenReady(passwordInput, password);
     }
 
     public void clickLoginButton() {
-        waitUtils.clickWhenReady(loginButton);
+        wait.clickWhenReady(loginButton);
     }
 
     public void login(String username, String password) {
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
+        wait.waitForPageLoadComplete();
     }
 
     //
     // === Verification (customize based on your app) ===
     public boolean verifyLoginSuccess() {
         try {
-            WebElement dashboard = waitUtils.waitForVisibility(dashboardHeader);
+            WebElement dashboard = wait.waitForVisibility(dashboardHeader);
             return dashboard.isDisplayed();
         } catch (Exception e) {
             return false;

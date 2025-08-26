@@ -6,15 +6,19 @@ import utils.WaitUtils;
 
 public class DashboardPage {
 
-        private WebDriver driver;
-        private WaitUtils waitUtils;
+        private final WebDriver driver;
+        private WaitUtils wait;
 
         // -----------Constructor-------
-    
+    private By dashboardTitle = By.xpath("//p[normalize-space()='Dashboard']");
 
         public DashboardPage(WebDriver driver){
             this.driver = driver;
-            this.waitUtils = new WaitUtils(driver);
+            this.wait = new WaitUtils(driver);
+        }
+
+        public void waiForDashboardToLoad(){
+            wait.waitForVisibility(dashboardTitle);
         }
 
         //-------Locator for workflow button--------
@@ -23,7 +27,7 @@ public class DashboardPage {
         //------------Action method---------------
 
     public void ClickWorkflows(){
-        waitUtils.clickWhenReady(WorkflowsButton);
+        wait.clickWhenReady(WorkflowsButton);
     }
     }
 
