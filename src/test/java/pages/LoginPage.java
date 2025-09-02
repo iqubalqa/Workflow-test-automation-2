@@ -2,11 +2,17 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.WaitUtils;
+
+import java.time.Duration;
+import java.util.NoSuchElementException;
+import java.util.concurrent.TimeoutException;
 
 public class LoginPage {
 
-    private final WebDriver driver;
+    private WebDriver driver;
     private WaitUtils wait;
 
 
@@ -20,6 +26,7 @@ public class LoginPage {
     private By passwordInput = By.xpath("//*[@id='password' or @name='1TalentHR']");
     private By loginButton = By.xpath("//*[@id='kc-login']");
     private By dashboardHeader = By.xpath("//*[contains(@class, 'mantine-Text-root') and normalize-space(text())='Dashboard']");
+    private By errorMsg = By.xpath("//*[@id='input-error']");
 
 
     // === Constructor ===
@@ -42,22 +49,42 @@ public class LoginPage {
         wait.clickWhenReady(loginButton);
     }
 
-    public void login(String username, String password) {
+    public DashboardPage login(String username, String password) {
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
         wait.waitForPageLoadComplete();
+        return null;
     }
 
     //
     // === Verification (customize based on your app) ===
+//    public boolean verifyLoginSuccess() {
+//        try {
+//            WebElement dashboard = wait.waitForVisibility(dashboardHeader);
+//            return dashboard.isDisplayed();
+//        } catch (Exception e) {
+//            return false;
+//        }
     public boolean verifyLoginSuccess() {
         try {
-            WebElement dashboard = wait.waitForVisibility(dashboardHeader);
+            WebElement dashboard = wait.until(ExpectedConditions
+                    .visibilityOfElementLocated(dashboardHeader));
             return dashboard.isDisplayed();
         } catch (Exception e) {
             return false;
         }
     }
+
+    public boolean verifyLoginFailed() {
+        try {
+            WebElement error = wait.until(ExpectedConditions
+                    .visibilityOfElementLocated(errorMsg));
+            return error.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
+
 

@@ -3,47 +3,42 @@ package base;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.WebDriver;
-import org.testng.ITestResult;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.*;
-import utils.DriverFactory;
 import utils.WaitUtils;
 
+import java.time.Duration;
 
 public class BaseTest {
+    protected WebDriver driver;
+    protected WaitUtils waitUtils;
+    protected ExtentReports extent;
+    protected ExtentTest test;
 
-        protected WebDriver driver;
-        private DriverFactory driverFactory;
-
-        protected ExtentReports extent;
-        protected ExtentTest test;
-
-    @BeforeSuite
-    public void setupReport() {
+    @BeforeClass
+    public void setupClass() {
         extent = WaitUtils.ReportManager.getInstance();
     }
 
-        @BeforeMethod
-        @Parameters({"browser"})
-        public void setUp() {
-            driverFactory = new DriverFactory();
-            driver = driverFactory.initDriver("chrome");
-            driver.get("https://zealous-island-08ebc9d00.2.azurestaticapps.net/dashboard");
-        }
+    @BeforeMethod
+    @Parameters("testName")
+    public void setup(@Optional("DefaultTest") String testName) {
+        driver = new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().window().maximize();
+        driver.get("https://zealous-island-08ebc9d00.2.azurestaticapps.net/dashboard");
 
-        @AfterMethod
-        public void captureResult(org.testng.ITestResult result){
-        if (result.getStatus() == ITestResult.FAILURE){
-            WaitUtils.ReportManager.getTest().fail("Test Failed: " + result.getThrowable());
-        } else if (result.getStatus() == ITestResult.SUCCESS) {
-            WaitUtils.ReportManager.getTest().pass("Test Successfully Passed");
-        } else if (result.getStatus() == ITestResult.SKIP) {
-            WaitUtils.ReportManager.getTest().skip("Test Case is skipped");
+        waitUtils = new WaitUtils(driver);
 
-        }
-
-        }
-        @AfterSuite
-    public void tearDownReport(){
-            WaitUtils.ReportManager.getInstance().flush();
-        }
+        WaitUtils.ReportManager.createTest(testName);
+        test = WaitUtils.ReportManager.getTest();
     }
+
+    @AfterMethod
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+        extent.flush();
+    }
+}

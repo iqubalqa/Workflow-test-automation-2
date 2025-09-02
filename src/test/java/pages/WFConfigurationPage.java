@@ -1,5 +1,6 @@
 package pages;
 
+import base.BaseTest;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Wait;
@@ -7,7 +8,7 @@ import utils.WaitUtils;
 
 import java.util.List;
 
-public class WFConfigurationPage {
+public class WFConfigurationPage extends BaseTest {
 
     private final WebDriver driver;
     private final WaitUtils wait;

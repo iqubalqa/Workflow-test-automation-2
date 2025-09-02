@@ -1,8 +1,11 @@
 package pages;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.WaitUtils;
 
+import java.time.Duration;
 import java.util.List;
 
 public class WorkflowsPage {
@@ -10,54 +13,25 @@ public class WorkflowsPage {
     private final WebDriver driver;
     private final WaitUtils wait;
 
-    // Create workflow locators
+    // Locators
     private final By createWorkflowButton = By.xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Create Workflow']");
     private final By nameInput = By.xpath("//input[@placeholder='Enter Name' or contains(@placeholder,'Enter Name')]");
     private final By descriptionInput = By.xpath("//textarea[@placeholder='Enter Description' or contains(@placeholder,'Enter Description')]");
     private final By sequentialRadio = By.xpath("//div[@role='radiogroup']//span[normalize-space()='Sequential']");
     private final By saveButton = By.xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Save']");
-
-    // Associated processes input
     private final By associatedProcessesInput = By.xpath("//input[contains(@placeholder,'Select Processes') or contains(@class,'mantine-Select-input')]");
-
-    // Edit menu item
-    //click on eliipsis button
-    private final By threeDotsBtn = By.xpath("//*[@id='mantine-8zpr5cj8c-dropdown']/button[2]/div[2]");
-    private final By editConfigurationMenuItem = By.xpath("//div[contains(@class,'mantine-Menu-itemLabel') and normalize-space(text())='Edit Configuration']");
 
     public WorkflowsPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WaitUtils(driver);
     }
 
-    public void waitForWorkflowTable() {
-        wait.waitForVisibility(By.xpath("//table"));
+    // Ensure workflows page is loaded
+    public boolean verifyWorkflowsPageLoaded() {
+        return wait.waitForVisibility(createWorkflowButton).isDisplayed();
     }
 
-    public boolean verifyWorkflowExists(String workflowName) {
-        try {
-            WebElement element = driver.findElement(By.xpath("//table//tr//td[contains(text(),'" + workflowName + "']"));
-
-            return element.isDisplayed();
-        } catch (NoSuchElementException e) {
-            return false; // workflow not found
-        }
-    }
-
-    public void setEditConfigurationMenuItem(String workflowName) {
-        String rowXpath = "//tr[.//td[normalize-space()='" + workflowName + "']]";
-        wait.waitForVisibility(By.xpath(rowXpath));
-
-        String svgXpath = rowXpath + "/td[6]/div//*[name()='svg']";
-
-        By ellispsisLocator = By.xpath(svgXpath);
-        wait.waitForClickability(ellispsisLocator).click();
-
-        By editConfigLocator = By.xpath("//div[contains(@class, 'mantine-Menu-itemLabel') and normalize-space()='Edit Configuration']");
-        wait.clickWhenReady(editConfigLocator);
-    }
-
-    // High-level create workflow
+    // Create workflow (happy path)
     public void createWorkflow(String name, String description, List<String> associatedProcesses) {
         wait.clickWhenReady(createWorkflowButton);
         wait.sendKeysWhenReady(nameInput, name);
@@ -67,74 +41,154 @@ public class WorkflowsPage {
         if (associatedProcesses != null && !associatedProcesses.isEmpty()) {
             selectAssociatedProcesses(associatedProcesses);
         }
+
         clickSaveButton();
     }
+    //---------------------------------------------for cancel test class having dome methods with yes or no ---------------------------------
 
-    public void clickSaveButton() {
-        wait.clickWhenReady(saveButton);
+    // Click Cancel and confirm YES on the popup
+    public void cancelWorkflowWithYes() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        // Click Cancel
+        WebElement cancelBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button//span[text()='Cancel']")));
+        cancelBtn.click();
+
+        // Confirmation popup → Click Yes
+        WebElement confirmYes = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[normalize-space()='Yes']")));
+        confirmYes.click();
+
+        // Wait until modal disappears
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                By.xpath("//p[text()='Create Workflow']")));
     }
-// To check if workflow listing is loaded
 
-    public boolean verifyWorkflowsPageLoaded() {
-        return wait.waitForVisibility(By.xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Create Workflow']")).isDisplayed();
+
+    // Click Cancel and confirm NO on the popup
+    public void cancelWorkflowWithNo() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        // Click Cancel button
+        WebElement cancelBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[contains(text(),'Cancel')]")));
+        cancelBtn.click();
+
+        // Wait for confirmation popup
+        WebElement confirmNo = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[contains(text(),'No')]")));
+        confirmNo.click();
+
+        // Verify modal is still visible
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class,'workflow-create-modal')]")));
     }
 
     public void startCreateWorkflow(String workflowName, String description, List<String> associatedProcesses) {
-        // Click on "Create Workflow" button
-        By createWorkflowBtn = By.xpath("//button[normalize-space()='Create Workflow']");
-        wait.clickWhenReady(createWorkflowBtn);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        // Click "Create Workflow" button
+        WebElement createBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[contains(.,'Create Workflow')]")));
+        createBtn.click();
+
+        // Wait for modal (breadcrumb 'Create Workflow' visible)
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//p[text()='Create Workflow']")));
 
         // Enter workflow name
-        By nameField = By.xpath("//input[@name='workflowName']");
-        wait.waitForVisibility(nameField).sendKeys(workflowName);
+        WebElement nameField = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//input[@placeholder='Enter Name' and @data-path='name']")));
+        nameField.clear();
+        nameField.sendKeys(workflowName);
 
         // Enter description
-        By descriptionField = By.xpath("//textarea[@name='workflowDescription']");
-        wait.waitForVisibility(descriptionField).sendKeys(description);
+        WebElement descField = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//textarea[@placeholder='Enter Description' and @data-path='description']")));
+        descField.clear();
+        descField.sendKeys(description);
 
-        // Select associated processes (if multiple)
-        for (String process : associatedProcesses) {
-            By processField = By.xpath("//input[@placeholder='Search associated processes']");
-            wait.waitForVisibility(processField).sendKeys(process);
-            By processOption = By.xpath("//div[contains(@class,'Select-option')]//span[normalize-space()='" + process + "']");
-            wait.clickWhenReady(processOption);
+        // Select associated processes
+        if (associatedProcesses != null && !associatedProcesses.isEmpty()) {
+            WebElement processDropdown = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//input[@placeholder='Select Processes']")));
+            processDropdown.click();
+
+            for (String process : associatedProcesses) {
+                WebElement processOption = wait.until(ExpectedConditions.elementToBeClickable(
+                        By.xpath("//div[contains(@class,'mantine-Select-option')]//span[text()='" + process + "']")));
+                processOption.click();
+            }
         }
-        // temporary file needs to remove after debugging
-        List<WebElement> rows = driver.findElements(By.xpath("//table//tr"));
-        System.out.println("Total rows: " + rows.size());
-
-        WebElement ellipsisBtn = driver.findElement(By.xpath("//tr[.//td[normalize-space()='Loan Application4']]//button[contains(@id,'mantine')]"));
-        System.out.println("Ellipsis button text: " + ellipsisBtn.getText());
-        ellipsisBtn.click();
-
-
-        // Instead of save, click Cancel button
-
-        By cancelBtn = By.xpath("//button[normalize-space()='Cancel']");
-        wait.clickWhenReady(cancelBtn);
     }
 
-    // To validate error message / Can not create workflow with invalid data
+
+    public boolean isWorkflowModalOpen() {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+            WebElement modal = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//div[contains(@class,'workflow-create-modal')]")));
+            return modal.isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+
+    // ------------------------------------------------------------------------------------------------------------
+
+
+    // Cancel workflow creation
     public void cancelWorkflowCreation() {
-        WebElement cancelBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(text(),'Cancel')]")));
-        cancelBtn.click();
-        // Wait for the create model to disappear
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[contains(@class,'workflow-create-modal')]")));
+        By cancelBtn = By.xpath("//span[contains(text(),'Cancel')]");
+        wait.clickWhenReady(cancelBtn);
 
+        // Wait for modal to disappear
+        wait.waitForInvisibility(By.xpath("//div[contains(@class,'workflow-create-modal')]"));
     }
 
-//    // Create workflow and cancel
-//    public boolean verifyErrorMessageShown() {
-//        return wait.waitForVisibility(By.xpath("//div[contains(@class,'error')]")).isDisplayed();
-//    }
+    // Verify workflow exists in table
+    public boolean verifyWorkflowExists(String workflowName) {
+        try {
+            By workflowLocator = By.xpath("//table//tr//td[normalize-space()='" + workflowName + "']");
+            return wait.waitForVisibility(workflowLocator).isDisplayed();
+        } catch (TimeoutException | NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    // Click Save button
+    public void clickSaveButton() {
+        wait.clickWhenReady(saveButton);
+    }
+
     // Check Save button state
-    public boolean isSaveButtonEnabled(){
-        WebElement saveButton = driver.findElement(By.xpath("//button[normalize-space()='Save']"));
-        return saveButton.isEnabled();
+    public boolean isSaveButtonEnabled() {
+        WebElement saveBtn = wait.waitForVisibility(By.xpath("//button[normalize-space()='Save']"));
+        return saveBtn.isEnabled();
+    }
+    // inside WorkflowsPage.java --------------------------------------------------------------------------------------------------------------------------newly added---
+    public void setEditConfigurationMenuItem(String workflowName) {
+        // Find the workflow row by name
+        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//tr[td[contains(text(),'" + workflowName + "')]]")
+        ));
+
+        // Click on the action menu button inside the row
+        WebElement actionMenu = row.findElement(By.xpath(".//button[contains(@class,'menu-btn')]"));
+        actionMenu.click();
+
+        // Wait for "Edit Configuration" menu item to be visible
+        WebElement editConfigOption = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//li[contains(text(),'Edit Configuration')]")
+        ));
+
+        editConfigOption.click();
     }
 
 
-    // select processes by typing and clicking the suggestion
+    // Select associated processes dynamically
     public void selectAssociatedProcesses(List<String> processNames) {
         for (String processName : processNames) {
             try {
@@ -143,21 +197,22 @@ public class WorkflowsPage {
                 input.clear();
                 input.sendKeys(processName);
 
-                By optionLocator = By.xpath("//div[@role='option']//span[normalize-space(text())=" + quoteXpath(processName) + "]");
+                By optionLocator = By.xpath("//div[@role='option']//span[normalize-space()=" + quoteXpath(processName) + "]");
                 WebElement option = wait.waitForClickability(optionLocator);
 
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", option);
+
                 try {
                     option.click();
                 } catch (WebDriverException e) {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
                 }
 
-                // confirm selection visible (tag/chip)
-                By selectedTag = By.xpath("//div[contains(@class,'mantine-MultiSelect-value')]//div[normalize-space(text())=" + quoteXpath(processName) + "]");
+                // confirm selection visible (chip/tag)
+                By selectedTag = By.xpath("//div[contains(@class,'mantine-MultiSelect-value')]//div[normalize-space()=" + quoteXpath(processName) + "]");
                 wait.waitForVisibility(selectedTag);
 
-                Thread.sleep(200); // tiny stabilization
+                Thread.sleep(200); // small stability pause
             } catch (Exception e) {
                 System.err.println("Could not select process: " + processName);
                 e.printStackTrace();
@@ -165,8 +220,7 @@ public class WorkflowsPage {
         }
     }
 
-
-    // Helper to safely quote XPath string literals
+    // Safe quoting for Xpath
     private String quoteXpath(String text) {
         if (!text.contains("'")) {
             return "'" + text + "'";
@@ -183,5 +237,4 @@ public class WorkflowsPage {
             return sb.toString();
         }
     }
-
 }

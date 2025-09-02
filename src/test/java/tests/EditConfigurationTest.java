@@ -29,7 +29,7 @@ public class EditConfigurationTest extends BaseTest {
         dashboardPage.waiForDashboardToLoad();
 
         WorkflowsPage workflowsPage = new WorkflowsPage(driver);
-        workflowsPage.waitForWorkflowTable();
+        workflowsPage.verifyWorkflowsPageLoaded();
         workflowsPage.setEditConfigurationMenuItem("Loan Application4");
 
         WFConfigurationPage wfConfigurationPage = new WFConfigurationPage(driver);

@@ -113,7 +113,7 @@ public void testNavigateToWorkflowListing() {
                "Workflows page not loaded!");
        WaitUtils.ReportManager.getTest().info("workflow page loaded successfully");
 
-       workflowsPage.startCreateWorkflow("Loan Application_Cancel", "Desc Cancel Test", List.of("Asset Allocation Process"));
+       workflowsPage.createWorkflow("Loan Application_Cancel", "Desc Cancel Test", List.of("Asset Allocation Process"));
        WaitUtils.ReportManager.getTest().info("workflow details entered");
        workflowsPage.cancelWorkflowCreation();
 

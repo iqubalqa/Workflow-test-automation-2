@@ -99,9 +99,9 @@ public class WaitUtils {
 //
 //    }
 
-    public class ReportManager {
+    public static class ReportManager {
         private static ExtentReports extent;
-        private static ExtentTest test;
+        public static ExtentTest test;
 
         public static ExtentReports getInstance() {
             if (extent == null) {
