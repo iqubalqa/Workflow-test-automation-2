@@ -1,0 +1,92 @@
+Test Case Number	Test Title	User Story	Module	Pre-Requisites	Test Data	Test Step Number	Test Steps	Expected Result	Actual Result	Step Status	Overall Status	Retest	Priority	Release/Sprint	Comments
+TC001	Verify successful workflow creation with valid mandatory fields	As a user, I want to create a workflow with valid mandatory fields so that I can manage my processes efficiently	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on workflow listing page
+3. Create Workflow button is visible and enabled"	"Name: 'Test Workflow 1'
+Type: 'Sequential'"	1	Login as admin and navigate to Workflow Manager > Dashboard > Workflows	Admin can successfully navigate to Workflow screen					High	Sprint 1	
+						2	Click on "Create Workflow button	Create Workflow form under Basic Details labels should be open successfully							
+						3	Enter the Workflow name	Entered Workflow name should be displayed							
+						4	Select Workflow type either "Sequential" or "Parallel" type	"Workflow type should be selected successfully.
+Note: As of now we consider only Sequential"							
+						5	Click on Save button	Workflow should be created and admin should be redirect to workflow listing screen							
+TC002	Verify workflow creation with all fields populated	As a user, I want to create a workflow with all available fields populated	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on workflow listing page
+3. At least one process exists in the system"	"Name: 'Complete Workflow Test'
+Description: 'This is a test workflow with all fields'
+Type: 'Parallel'
+Process: 'Process1, Process2'"	1	Login as admin and navigate to Workflow Manager > Dashboard > Workflows	Admin can successfully navigate to Workflow screen					High	Sprint 1	
+						2	Click on "Create Workflow button	Create Workflow form under Basic Details labels should be open successfully							
+						3	Enter the Workflow name	Entered Workflow name should be displayed							
+						4	Enter the Workflow description	Entered Workflow description should be displayed							
+						5	Select Workflow type either "Sequential" or "Parallel" type	"Workflow type should be selected successfully.
+Note: As of now we consider only Sequential"							
+						6	Click on Associate Process label and search from dropdown and select	"Workflow Associate processes should appear successfully and selected
+Note: A Workflow can not be associated with multiple processes it should be unique for each workflow"							
+						7	Click on Save button	Workflow should be created and admin should be redirect to workflow listing screen							
+TC003	Verify workflow creation with maximum allowed characters in Name field (50 chars)	As a user, I want to create a workflow with maximum allowed name length	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: '12345678901234567890123456789012345678901234567890' (exactly 50 characters)
+Type: 'Sequential'"	1	Enter exactly 50 characters in Name field	Step should execute successfully					Medium	Sprint 1	
+						2	Select 'Sequential' from Workflow Type dropdown	Step should execute successfully							
+						3	Click Save button	Workflow should be created successfully with 50 character name							
+TC004	Verify workflow creation with maximum allowed characters in Description field (500 chars)	As a user, I want to create a workflow with maximum allowed description length	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: 'Test Workflow'
+Description: 500 character string
+Type: 'Parallel'"	1	Enter 'Test Workflow' in Name field	Step should execute successfully					Medium	Sprint 1	
+						2	Enter exactly 500 characters in Description field	Step should execute successfully							
+						3	Select 'Parallel' from Workflow Type dropdown	Step should execute successfully							
+						4	Click Save button	Workflow should be created successfully with 500 character description							
+TC005	Verify workflow creation with special characters in Name field	As a user, I want to create workflows with names containing special characters	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: 'Test@Workflow#123$%'
+Type: 'Sequential'"	1	Enter 'Test@Workflow#123$%' in Name field	Step should execute successfully					Medium	Sprint 1	
+						2	Select 'Sequential' from Workflow Type dropdown	Step should execute successfully							
+						3	Click Save button	Workflow should be created successfully with special characters in name							
+TC006	Verify validation message when Name field is left empty	As a user, I should see validation error when I try to create workflow without entering name	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: Empty
+Type: 'Sequential'"	1	Leave Name field empty	Step should execute successfully					High	Sprint 1	
+						2	Select 'Sequential' from Workflow Type dropdown	Step should execute successfully							
+						3	Click Save button	Validation message 'Please enter Name.' should be displayed and workflow should not be created							
+TC008	Verify validation when Name field exceeds 100 characters	As a user, I should see validation error when name exceeds maximum length	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: 100+ characters string
+Type: 'Sequential'"	1	Enter more than 50 characters in Name field	Step should execute successfully					High	Sprint 1	
+						2	Select 'Sequential' from Workflow Type dropdown	Step should execute successfully							
+						3	Click Save button	Validation message 'The maximum length of Name is 100 characters.' should be displayed and workflow should not be created							
+TC009	Verify validation when Description field exceeds 500 characters	As a user, I should see validation error when description exceeds maximum length	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: 'Test Workflow'
+Description: 501+ characters string
+Type: 'Sequential'"	1	Enter 'Test Workflow' in Name field	Step should execute successfully					Medium	Sprint 1	
+						2	Enter more than 500 characters in Description field	Step should execute successfully							
+						3	Select 'Sequential' from Workflow Type dropdown	Step should execute successfully							
+						4	Click Save button	Validation message 'The maximum length of Description is 500 characters.' should be displayed and workflow should not be created							
+TC010	Verify validation when both mandatory fields are empty	As a user, I should see validation errors for all mandatory fields that are empty	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	"Name: Empty
+Type: Not selected"	1	Leave Name field empty	Step should execute successfully					High	Sprint 1	
+						2	Do not select any option from Workflow Type dropdown	Step should execute successfully							
+						3	Click Save button	Both validation messages should be displayed: 'Please enter Name.' and 'Please select Step Execution Order.'							
+TC011	Verify Cancel button functionality when no changes are made	As a user, I should be able to cancel workflow creation without confirmation when no changes are made	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page
+3. No fields have been modified"	No data entered	1	Do not enter any data in any field	Step should execute successfully					Medium	Sprint 1	
+						2	Click Cancel button	User should be redirected to workflow listing page without any confirmation popup							
+TC012	Verify Cancel functionality with unsaved changes - selecting Yes	As a user, I should see confirmation popup when I cancel after making changes and be able to leave without saving	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	Name: 'Test Data'	1	Enter 'Test Data' in Name field	Step should execute successfully					High	Sprint 1	
+						2	Click Cancel button	Step should execute successfully							
+						3	Verify confirmation popup appears with title 'Unsaved Changes'	Step should execute successfully							
+						4	Verify popup message 'Are you sure you want to leave without saving the changes?'	Step should execute successfully							
+						5	Click 'YES' button	Popup should close, user redirected to workflow listing, and changes should not be saved							
+TC013	Verify Cancel functionality with unsaved changes - selecting No	As a user, I should be able to stay on the page when I select No in confirmation popup	Workflow Management	"1. User is logged in with authorized permissions
+2. User is on Create Workflow page"	Description: 'Test Description'	1	Enter 'Test Description' in Description field	Step should execute successfully					High	Sprint 1	
+						2	Click Cancel button	Step should execute successfully							
+						3	Verify confirmation popup appears	Step should execute successfully							
+						4	Click 'NO' button	Popup should close and user should remain on Create Workflow page with entered data intact							
+TC015	Verify all form field labels and placeholders are displayed correctly	As a user, I should see proper labels and placeholders to understand what data to enter	UI Validation	1. User is on Create Workflow page	N/A	1	Verify Name field has label 'Name' and placeholder 'Enter Name'	Step should execute successfully					Low	Sprint 1	
+						2	Verify Description field has label 'Description' and placeholder 'Enter Description'	Step should execute successfully							
+						3	Verify Workflow Type field has label 'Workflow Type'	Step should execute successfully							
+						4	Verify Associate Process field has label 'Associate Process'	Step should execute successfully							
+						5	Verify Save and Cancel buttons are present	All labels and placeholders should be displayed as specified in requirements							
+TC017	Verify multiple processes can be selected in Associate Process field	As a user, I should be able to associate workflow with multiple processes	Workflow Management	"1. User is on Create Workflow page
+2. Multiple processes exist in system"	"Name: 'Multi Process Workflow'
+Type: 'Sequential'
+Processes: Multiple processes"	1	Enter 'Multi Process Workflow' in Name field	Step should execute successfully					Medium	Sprint 1	
+						2	Select 'Sequential' from Workflow Type	Step should execute successfully							
+						3	Select multiple processes from Associate Process field	Step should execute successfully							
+						4	Click Save button	Workflow should be created with multiple associated processes							
+															
+
