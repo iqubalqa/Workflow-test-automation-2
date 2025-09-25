@@ -20,9 +20,6 @@ public class LoginTest extends BaseTest {
         WaitUtils waitUtils = new WaitUtils(driver);
         waitUtils.waitForPageLoadComplete();
 
-
-
-
         DashboardPage dashboardPage = new DashboardPage(driver);
         dashboardPage.ClickWorkflows();
 

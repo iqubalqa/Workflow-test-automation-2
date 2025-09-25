@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Workflow Automation Suite" verbose="1">
+    <!-- Optional: register listeners here (Extent, etc.) -->
+    <!--
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+    </listeners>
+    -->
+    <test name="Workflow Test Execution">
+        <classes>
+            <class name="tests.EndToEndTestCases.NavigateToWF"/>
+            <class name="tests.EndToEndTestCases.InvalidLoginTest"/>
+            <class name="tests.EndToEndTestCases.ValidLoginTest"/>
+            <class name="tests.EndToEndTestCases.CreateWorkflowInvalidTest"/>
+            <class name="tests.EndToEndTestCases.CreateWorkflowCancelWithYesTest"/>
+            <class name="tests.EndToEndTestCases.CreateWorkflowCancelWithNoTest"/>
+            <class name="tests.EndToEndTestCases.CreateWorkflowValidTest"/>
+        </classes>
+    </test>
+</suite>
