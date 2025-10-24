@@ -33,12 +33,13 @@ public class BaseTest {
         WaitUtils.ReportManager.createTest(testName);
         test = WaitUtils.ReportManager.getTest();
     }
-
-    @AfterMethod
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
-        extent.flush();
-    }
 }
+
+//    @AfterMethod
+//    public void tearDown() {
+//        if (driver != null) {
+//            driver.quit();
+//        }
+//        extent.flush();
+//    }
+//}

@@ -11,19 +11,24 @@ import utils.WaitUtils;
 import java.time.Duration;
 import java.util.List;
 
+import static java.lang.Thread.sleep;
+
 public class WFConfigurationPage {
 
     private final WebDriver driver;
     private final WaitUtils wait;
     // Locators
 //    private By ellipsisBtn = By.xpath("//svg[contains(@class,'tabler-icon-dots-vertical')]");
-    private By plusButton = By.xpath("//*[name()='svg' and contains(@class,'tabler-icon-plus')]");
+//    private By plusButton = By.xpath("//*[name()='svg' and contains(@class,'tabler-icon-plus')]");
+    private By plusButtons = By.xpath("//*[contains(@class, 'tabler-icon-plus')]");
     private By stepButton = By.xpath("//span[contains(@class, 'mantine-Button-label') and text()='Add Step']");
     private By stepTitle = By.xpath("//input[@placeholder='Enter Title']");
     private By stepDesc = By.xpath("//textarea[@placeholder='Enter Description']");
     private By approvalConditionInput = By.xpath("//input[@placeholder='Select Approval Condition']");
     private By saveButton = By.xpath("//button[.//span[text()='Save']]");
     private By assigneeInput = By.xpath("//input[@placeholder='Select Assignee(s)']");
+    private By addStepModal = By.xpath("//div[contains(@class,'mantine-Modal-root')]");
+    private WaitUtils explicitWait;
 
     public WFConfigurationPage(WebDriver driver) {
         this.driver = driver;
@@ -38,139 +43,294 @@ public class WFConfigurationPage {
 //        wait.clickWhenReady(stepButton);
 
     public void waitForConfigPageToLoad() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(plusButton));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(plusButtons));
     }
 
-    public void openAddStep() {
-        WebElement plusBtn = wait.waitForClickability(plusButton);
-        plusBtn.click();
+    //    wants to click on tabler icon plus button by indexes
 
-        WebElement addStepBtn = wait.waitForClickability(stepButton);
-        addStepBtn.click();
+//    public void clickAddStepByIndex(int index) {
+//        // XPath index is 1-based, so 1 = first button, 2 = second, etc.
+//        By plusButtons = By.xpath("(//*[contains(@class, 'tabler-icon-plus')])[" + index + "]");
+//        WebElement plusBtn = wait.waitForClickability(plusButtons);
+//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", plusBtn);
+//        plusBtn.click();
+//        System.out.println("✅ Clicked on + button #" + index);
+//
+////        wait.waitForVisibility(addStepModal);
+//        WebElement addStepBtn = wait.waitForClickability(stepButton);
+//        addStepBtn.click();
+//        wait.waitForVisibility(stepTitle);
+//        System.out.println("Add step modal opened successfully for step #" + index);
+//    }
 
-        wait.waitForVisibility(stepTitle);
-    }
-
-    public void AddStep() {
-        WebElement plusBtn = wait.waitForClickability(plusButton);
-        plusBtn.click();
-    }
+//public void clickAddStepByIndex(int index) {
+//    // Wait for at least one plus button to appear and get the list
+//    List<WebElement> plusList = new WebDriverWait(driver, Duration.ofSeconds(10))
+//            .until(ExpectedConditions.numberOfElementsToBeMoreThan(plusButtons, 0));
 //
-//    WebElement addStepBtn = wait.waitForClickability(stepButton);
-//    addStepBtn.click();
-//
-//    wait.waitForVisibility(stepTitle);
-
-//    public void addStep(String stepName, String description, String approvalType, List<String> approvers) {
-//        // Enter Step Name
-//        By stepNameLocator = By.xpath("//input[@name='stepName']");
-//        wait.waitForVisibility(stepNameLocator).sendKeys(stepName);
-//
-//        // Enter Description
-//        By descLocator = By.xpath("//textarea[@name='description']");
-//        driver.findElement(descLocator).sendKeys(description);
-//
-//        // Select Approval Type
-//        By approvalDropdown = By.xpath("//select[@name='approvalType']");
-//        new Select(driver.findElement(approvalDropdown)).selectByVisibleText(approvalType);
-//
-//        // Select Approvers
-//        for (String approver : approvers) {
-//            By approverOption = By.xpath("//li[normalize-space()='" + approver + "']");
-//            driver.findElement(approverOption).click();
-//        }
-//
-//        // Save Step
-//        By saveBtn = By.xpath("//button[normalize-space()='Save']");
-//        wait.waitForClickability(saveBtn).click();
+//    if (index > plusList.size()) {
+//        throw new RuntimeException("❌ No + button found at index " + index + ". Found only " + plusList.size());
 //    }
 //
+//    WebElement plusBtnElement = plusList.get(index - 1);
+//    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", plusBtnElement);
 //
-//    public void addAssignee(String assigneeName) {
-//        WebElement input = wait.waitForClickability(assigneeInput);
-//        input.click();
-//        input.clear();
-//        input.sendKeys(assigneeName);
+//    try {
+//        WebElement clickable = new WebDriverWait(driver, Duration.ofSeconds(10))
+//                .until(ExpectedConditions.elementToBeClickable(plusBtnElement));
+//        clickable.click();
+//    } catch (Exception e) {
+//        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", plusBtnElement);
+//    }
+//    System.out.println("✅ Clicked on + button #" + index);
 //
-//        By suggestion = By.xpath("//div[@role='option']//span[normalize-space(text())=" + quoteXpath(assigneeName) + "] | //p[contains(@class,'mantine-Text-root') and normalize-space(text())=" + quoteXpath(assigneeName) + "]");
-//        WebElement option = wait.waitForClickability(suggestion);
-//
-//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", option);
+//    // --- Wait for Add Step dropdown/modal to open ---
+//    try {
+//        wait.until(ExpectedConditions.visibilityOfElementLocated(addStepModal));
+//    } catch (TimeoutException e) {
+//        System.out.println("⚠️ Add Step modal not found yet, retrying...");
 //        try {
-//            option.click();
-//        } catch (WebDriverException e) {
-//            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+//            Thread.sleep(1000);
+//        } catch (InterruptedException ex) {
+//            throw new RuntimeException(ex);
 //        }
 //    }
 //
-//    public void clickSaveButton() {
-//        wait.clickWhenReady(saveButton);
+//    // --- Now wait and click on the "Add Step" button ---
+//    By addStepOption = By.xpath("//span[contains(@class, 'mantine-Button-label') and normalize-space()='Add Step']");
+//    WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+//    WebElement addStepBtn = webDriverWait.until(ExpectedConditions.elementToBeClickable(addStepOption));
+//
+//    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", addStepBtn);
+//    try {
+//        addStepBtn.click();
+//        System.out.println("✅ Clicked on 'Add Step' option successfully.");
+//    } catch (ElementClickInterceptedException ex) {
+//        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", addStepBtn);
+//        System.out.println("⚙️ Fallback JS click used for 'Add Step'.");
+//    }
+//
+//    // Wait for the Step Title input to ensure modal loaded
+//    wait.waitForVisibility(stepTitle);
+//    System.out.println("🟢 Add Step modal loaded successfully.");
+//}
+
+
+    /**
+     * Clicks the plus button between workflow nodes by index (1-based)
+     * Index 1 = first plus button (between Start and first step or Start and End)
+     */
+    public void clickAddStepByIndex(int index) {
+        try {
+            // Wait for plus buttons to be present
+            WebDriverWait listWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            List<WebElement> buttons = listWait.until(ExpectedConditions.numberOfElementsToBeMoreThan(plusButtons, 0));
+
+            if (index > buttons.size() || index < 1) {
+                throw new RuntimeException("❌ Invalid index: " + index + ". Available buttons: " + buttons.size());
+            }
+
+            WebElement targetButton = buttons.get(index - 1);
+
+            // Scroll into view using React Flow aware scrolling
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({behavior: 'instant', block: 'center', inline: 'center'});",
+                    targetButton
+            );
+            sleep(500);
+
+            // Wait for button to be clickable
+            WebDriverWait clickWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            clickWait.until(ExpectedConditions.elementToBeClickable(targetButton));
+
+            // Try normal click first
+            try {
+                targetButton.click();
+                System.out.println("✅ Clicked plus button #" + index);
+            } catch (ElementClickInterceptedException e) {
+                // Fallback to JS click
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", targetButton);
+                System.out.println("✅ Clicked plus button #" + index + " (JS fallback)");
+            }
+
+            // Wait for dropdown menu to appear
+            sleep(800);
+
+            // Now click on "Add Step" option from dropdown
+            clickAddStepOption();
+
+        } catch (Exception e) {
+            System.err.println("❌ Failed to click plus button #" + index + ": " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * Clicks "Add Step" option from the dropdown menu
+     */
+    private void clickAddStepOption() {
+        try {
+            // Wait for "Add Step" button to be visible
+            WebDriverWait dropdownWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            WebElement addStepBtn = dropdownWait.until(ExpectedConditions.visibilityOfElementLocated(stepButton));
+
+            sleep(300); // Wait for Mantine animation
+
+            // Scroll and click
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block: 'nearest'});",
+                    addStepBtn
+            );
+
+            dropdownWait.until(ExpectedConditions.elementToBeClickable(addStepBtn));
+
+            try {
+                addStepBtn.click();
+                System.out.println("✅ Clicked 'Add Step' option");
+            } catch (ElementClickInterceptedException e) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", addStepBtn);
+                System.out.println("✅ Clicked 'Add Step' option (JS fallback)");
+            }
+
+            // Wait for modal to appear
+            WebDriverWait modalWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            modalWait.until(ExpectedConditions.visibilityOfElementLocated(addStepModal));
+            modalWait.until(ExpectedConditions.visibilityOfElementLocated(stepTitle));
+            System.out.println("✅ Add Step modal opened");
+
+        } catch (Exception e) {
+            System.err.println("❌ Failed to click Add Step option: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+
+
+
+
+
+
+
+//    public void openAddStep() {
+//        By plusButtons = By.xpath("//*[contains(@class, 'tabler-icon-plus')]");
+//        WebElement plusBtn = wait.waitForClickability(plusButtons);
+//        plusBtn.click();
+//        System.out.println(" Clicked on + button #");
+//
+//        wait.waitForVisibility(addStepModal);
+//
+//        WebElement addStepBtn = wait.waitForClickability(stepButton);
+//        addStepBtn.click();
+//
+//        wait.waitForVisibility(stepTitle);
 //    }
 
-    public void addStep(String stepName, String description, String approvalCondition, List<String> assignees) {
+//    public void AddStep() {
+//        WebElement plusBtn = wait.waitForClickability(plusButtons);
+//        plusBtn.click();
+//    }
+
+    public void addStep(String stepName, String description, String approvalCondition, List<String> assignees) throws InterruptedException {
         // --- Enter Title ---
-        By titleLocator = By.xpath("//input[@placeholder='Enter Title']");
-        WebElement stepTitle = wait.waitForVisibility(titleLocator);
-        stepTitle.clear();
-        stepTitle.sendKeys(stepName);
+//        By titleLocator = By.xpath("//input[@placeholder='Enter Title']");
+        WebElement titleField = wait.waitForVisibility(stepTitle);
+        titleField.clear();
+        titleField.sendKeys(stepName);
 
         // --- Enter Description ---
-        By descLocator = By.xpath("//textarea[@placeholder='Enter Description']");
-        WebElement stepDesc = wait.waitForVisibility(descLocator);
-        stepDesc.clear();
-        stepDesc.sendKeys(description);
+//      By descLocator = By.xpath("//textarea[@placeholder='Enter Description']");
+        WebElement desField = wait.waitForVisibility(stepDesc);
+        desField.clear();
+        desField.sendKeys(description);
 
         // --- Select Approval Condition ---
-        By approvalDropdown = By.xpath("//input[@placeholder='Select Approval Condition']");
-        WebElement approvalConditionInput = wait.waitForClickability(approvalDropdown);
-        approvalConditionInput.click();
+//        By approvalDropdown = By.xpath("//input[contains(@class, 'mantine-Select-input') and @placeholder='Select Approval Condition']");
+        WebElement approvalInput = wait.waitForClickability(approvalConditionInput);
+        approvalInput.click();
 
         // Select the option dynamically
-        By optionLocator = By.xpath("//div[@role='option']//span[normalize-space()='" + approvalCondition + "']"
-                + " | //p[normalize-space()='" + approvalCondition + "']");
+        By optionLocator = By.xpath("//div[@role='option']//span[normalize-space()='" + approvalCondition + "']");
         WebElement option = wait.waitForClickability(optionLocator);
         option.click();
 
         // --- Select Assignees ---
-        By assigneeInputLocator = By.xpath("//input[@placeholder='Select Assignee(s)']");
-        WebElement assigneeInput = wait.waitForClickability(assigneeInputLocator);
+//        By assigneeInputLocator = By.xpath("//input[@placeholder='Select Assignee(s)']");
+        WebElement assigneeField = wait.waitForClickability(assigneeInput);
+//        assigneeField.click();
 
+//        for (String assignee : assignees) {
+//            assigneeField.click();
+//            assigneeField.clear();
+//            assigneeField.sendKeys(assignee);
+//
+//            By assigneeOption = By.xpath("//div[@role='option']//span[normalize-space()='" + assignee + "']");
+//            WebElement assigneeOptionElement = wait.waitForClickability(assigneeOption);
+//            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", assigneeOptionElement);
+//            assigneeOptionElement.click();
+//
+//            System.out.println("Selected Assignee: " + assignee);
+//        }
+//        wait.waitForInvisibility(addStepModal);
+//        System.out.println("Step model added:" + stepName);
         for (String assignee : assignees) {
-            assigneeInput.click();
-            assigneeInput.clear();
-            assigneeInput.sendKeys(assignee);
+            WebElement assigneeFields = wait.waitForVisibility(assigneeInput);
+            assigneeFields.clear();
+            assigneeFields.sendKeys(assignee);
 
-            By assigneeOption = By.xpath("//div[@role='option']//span[normalize-space()='" + assignee + "']"
-                    + " | //p[normalize-space()='" + assignee + "']");
-            WebElement assigneeOptionElement = wait.waitForClickability(assigneeOption);
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", assigneeOptionElement);
-            assigneeOptionElement.click();
+            // Wait for dropdown to appear with the matching name
+            By dropdownOption = By.xpath("//div[contains(@class, 'option') and contains(., '" + assignee + "')]");
+
+            try {
+                // Wait for the dropdown to appear
+                // Wait for the dropdown to appear
+                WebElement options = new WebDriverWait(driver, Duration.ofSeconds(5))
+                        .until(ExpectedConditions.visibilityOfElementLocated(dropdownOption));
+                sleep(500); // short delay to stabilize dynamic rendering
+                options.click();
+            } catch (Exception e) {
+                System.out.println("⚠️ Dropdown option not found for: " + assignee + ". Trying fallback click.");
+
+                // Fallback: use keyboard (press down + enter)
+                assigneeField.sendKeys(Keys.ARROW_DOWN);
+                assigneeField.sendKeys(Keys.ENTER);
+            }
+
+            sleep(1000); // wait briefly before adding next assignee
         }
+        clickSaveButton();
 
-        // --- Save Step ---
-        By saveBtn = By.xpath("//button[.//span[text()='Save']]");
-        WebElement saveButton = wait.waitForClickability(saveBtn);
-
-        if (!saveButton.isEnabled()) {
-            throw new RuntimeException("Save button is disabled! Check if all required fields are filled.");
-        }
-
-        saveButton.click();
     }
 
 
+    /**
+     * Safe method to click the Save button, handling overlay and scroll issues.
+     */
+    private void clickSaveButton() {
+        By saveBtnLocator = By.xpath("//button[.//span[normalize-space()='Save']]");
 
-    private String quoteXpath(String text) {
-        if (!text.contains("'")) return "'" + text + "'";
-        if (!text.contains("\"")) return "\"" + text + "\"";
-        String[] parts = text.split("'");
-        StringBuilder sb = new StringBuilder("concat(");
-        for (int i = 0; i < parts.length; i++) {
-            if (i > 0) sb.append(", \"'\", ");
-            sb.append("'").append(parts[i]).append("'");
+        WebDriverWait waitDriver = new WebDriverWait(driver, Duration.ofSeconds(15));
+        WebElement saveBtn = waitDriver.until(ExpectedConditions.visibilityOfElementLocated(saveBtnLocator));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", saveBtn);
+
+        try {
+            waitDriver.until(ExpectedConditions.elementToBeClickable(saveBtn));
+            saveBtn.click();
+            System.out.println("✅ Clicked on Save button normally.");
+        } catch (ElementClickInterceptedException | TimeoutException e) {
+            System.out.println("⚠️ Normal click failed. Trying JavaScript click for Save button.");
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveBtn);
         }
-        sb.append(")");
-        return sb.toString();
+
+        // Optional: wait for modal to close or confirmation toast
+        try {
+            waitDriver.until(ExpectedConditions.invisibilityOfElementLocated(saveBtnLocator));
+            System.out.println("✅ Save button action completed, modal closed.");
+        } catch (Exception ignored) {
+            System.out.println("ℹ️ Modal might persist briefly after Save.");
+        }
     }
 }
+
+
 

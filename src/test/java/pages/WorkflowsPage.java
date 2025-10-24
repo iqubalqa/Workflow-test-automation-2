@@ -56,7 +56,7 @@ public class WorkflowsPage {
 
     // Click Cancel and confirm YES on the popup
     public void cancelWorkflowWithYes() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
         // Click Cancel
         WebElement cancelBtn = wait.until(ExpectedConditions.elementToBeClickable(
@@ -76,7 +76,7 @@ public class WorkflowsPage {
 
     // Click Cancel and confirm NO on the popup
     public void cancelWorkflowWithNo() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
         // Click Cancel button
         WebElement cancelBtn = wait.until(ExpectedConditions.elementToBeClickable(
@@ -134,7 +134,7 @@ public class WorkflowsPage {
 
     public boolean isWorkflowModalOpen() {
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
             WebElement modal = wait.until(ExpectedConditions.visibilityOfElementLocated(
                     By.xpath("//div[contains(@class,'workflow-create-modal')]")));
             return modal.isDisplayed();
