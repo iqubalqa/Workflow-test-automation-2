@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-11-27T00:06:04 IST" name="Command line suite" finished-at="2025-11-27T00:08:27 IST" duration-ms="143567">
+    <groups>
+    </groups>
+    <test started-at="2025-11-27T00:06:04 IST" name="Command line test" finished-at="2025-11-27T00:08:27 IST" duration-ms="143567">
+      <class name="tests.EditConfigurationTest">
+        <test-method is-config="true" signature="setupClass()[pri:0, instance:tests.EditConfigurationTest@1786f9d5]" started-at="2025-11-27T00:06:04 IST" name="setupClass" finished-at="2025-11-27T00:06:04 IST" duration-ms="350" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupClass -->
+        <test-method is-config="true" signature="setup(java.lang.String)[pri:0, instance:tests.EditConfigurationTest@1786f9d5]" started-at="2025-11-27T00:06:04 IST" name="setup" finished-at="2025-11-27T00:06:12 IST" duration-ms="7643" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[DefaultTest]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="test_AddStepToWorkflow()[pri:0, instance:tests.EditConfigurationTest@1786f9d5]" started-at="2025-11-27T00:06:12 IST" name="test_AddStepToWorkflow" finished-at="2025-11-27T00:08:27 IST" duration-ms="135513" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Save button timeout]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Save button timeout
+at pages.WFConfigurationPage.clickSaveButton(WFConfigurationPage.java:516)
+at pages.WFConfigurationPage.addCompleteStep(WFConfigurationPage.java:536)
+at tests.EditConfigurationTest.test_AddStepToWorkflow(EditConfigurationTest.java:56)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at tests.EditConfigurationTest.main(EditConfigurationTest.java:75)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: (//*[normalize-space()='Save'])[1] (tried for 20 second(s) with 500 milliseconds interval)
+Build info: version: '4.20.0', revision: '866c76ca80'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'
+Driver info: driver.version: unknown
+at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+at pages.WFConfigurationPage.clickSaveButton(WFConfigurationPage.java:486)
+... 26 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- test_AddStepToWorkflow -->
+      </class> <!-- tests.EditConfigurationTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

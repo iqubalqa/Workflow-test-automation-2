@@ -14,12 +14,16 @@ public class WorkflowsPage {
     private final WaitUtils wait;
 
     // Locators
-    private final By createWorkflowButton = By.xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Create Workflow']");
+    private final By createWorkflowButton = By
+            .xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Create Workflow']");
     private final By nameInput = By.xpath("//input[@placeholder='Enter Name' or contains(@placeholder,'Enter Name')]");
-    private final By descriptionInput = By.xpath("//textarea[@placeholder='Enter Description' or contains(@placeholder,'Enter Description')]");
+    private final By descriptionInput = By
+            .xpath("//textarea[@placeholder='Enter Description' or contains(@placeholder,'Enter Description')]");
     private final By sequentialRadio = By.xpath("//div[@role='radiogroup']//span[normalize-space()='Sequential']");
-    private final By saveButton = By.xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Save']");
-    private final By associatedProcessesInput = By.xpath("//input[contains(@placeholder,'Select Processes') or contains(@class,'mantine-Select-input')]");
+    private final By saveButton = By
+            .xpath("//span[contains(@class,'mantine-Button-label') and normalize-space()='Save']");
+    private final By associatedProcessesInput = By
+            .xpath("//input[contains(@placeholder,'Select Processes') or contains(@class,'mantine-Select-input')]");
 
     public WorkflowsPage(WebDriver driver) {
         this.driver = driver;
@@ -52,7 +56,8 @@ public class WorkflowsPage {
         return firstWorkflow.getText().trim();
     }
 
-    //---------------------------------------------for cancel test class having dome methods with yes or no ---------------------------------
+    // ---------------------------------------------for cancel test class having
+    // dome methods with yes or no ---------------------------------
 
     // Click Cancel and confirm YES on the popup
     public void cancelWorkflowWithYes() {
@@ -72,7 +77,6 @@ public class WorkflowsPage {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(
                 By.xpath("//div[contains(@class,'workflow-create-modal')]")));
     }
-
 
     // Click Cancel and confirm NO on the popup
     public void cancelWorkflowWithNo() {
@@ -131,7 +135,6 @@ public class WorkflowsPage {
         }
     }
 
-
     public boolean isWorkflowModalOpen() {
         try {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
@@ -143,9 +146,7 @@ public class WorkflowsPage {
         }
     }
 
-
     // ------------------------------------------------------------------------------------------------------------
-
 
     // Cancel workflow creation
     public void cancelWorkflowCreation() {
@@ -176,51 +177,59 @@ public class WorkflowsPage {
         WebElement saveBtn = wait.waitForVisibility(By.xpath("//button[normalize-space()='Save']"));
         return saveBtn.isEnabled();
     }
-    // inside WorkflowsPage.java --------------------------------------------------------------------------------------------------------------------------newly added---
+
+    // inside WorkflowsPage.java
+    // --------------------------------------------------------------------------------------------------------------------------newly
+    // added---
     public void setEditConfigurationMenuItem(String workflowName) {
         // Find the workflow row by name
         String rowXpath = "//tr[.//td[normalize-space()='" + workflowName + "']]";
         By rowLocator = By.xpath(rowXpath);
         wait.waitForVisibility(rowLocator);
 
-        // clcik on the action menu (three dots) within that row assuming it's in the 6th column
+        // clcik on the action menu (three dots) within that row assuming it's in the
+        // 6th column
         By ellipsisLocatorCheck = By.xpath(rowXpath + "/td[7]/div//*[name()='svg']");
         wait.waitForClickability(ellipsisLocatorCheck).click();
 
         // Click on the "Edit Configuration" menu item
-        By editConfigLocator = By.xpath("//div[contains(@class,'mantine-Menu-itemLabel') and normalize-space()='Edit Configuration']");
+        By editConfigLocator = By
+                .xpath("//div[contains(@class,'mantine-Menu-itemLabel') and normalize-space()='Edit Configuration']");
         wait.clickWhenReady(editConfigLocator);
     }
 
-//        String svgXpath = rowXpath + "/td[6]/div//*[name()='svg']";
-//        By ellispsisLocator = By.xpath(svgXpath);
-//        wait.waitForClickability(ellispsisLocator).click();
-//
-//        By editConfigLocator = By.xpath("//div[contains(@class, 'mantine-Menu-itemLabel') and normalize-space()='Edit Configuration']");
-//        wait.clickWhenReady(editConfigLocator);
-//        WebElement menuItem = driver.findElement(By.xpath("//p[normalize-space(text())='" + workflowName + "']/ancestor::div[contains(@class,'workflow-row')]//button[contains(.,'Edit Configuration')]"));
-//        menuItem.click();
+    // String svgXpath = rowXpath + "/td[6]/div//*[name()='svg']";
+    // By ellispsisLocator = By.xpath(svgXpath);
+    // wait.waitForClickability(ellispsisLocator).click();
+    //
+    // By editConfigLocator = By.xpath("//div[contains(@class,
+    // 'mantine-Menu-itemLabel') and normalize-space()='Edit Configuration']");
+    // wait.clickWhenReady(editConfigLocator);
+    // WebElement menuItem =
+    // driver.findElement(By.xpath("//p[normalize-space(text())='" + workflowName +
+    // "']/ancestor::div[contains(@class,'workflow-row')]//button[contains(.,'Edit
+    // Configuration')]"));
+    // menuItem.click();
 
+    // WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(
+    // By.xpath("//tr[td[contains(text(),'" + workflowName + "')]]")
+    // ));
 
+    // Click on the action menu button inside the row
+    // WebElement actionMenu = row.findElement(By.xpath("//*[local-name()='svg' and
+    // contains(@class,'tabler-icon') and " +
+    // "contains(@class,'tabler-icon-dots-vertical')]"));
+    // actionMenu.click();
 
-//        WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(
-//                By.xpath("//tr[td[contains(text(),'" + workflowName + "')]]")
-//        ));
-
-        // Click on the action menu button inside the row
-//        WebElement actionMenu = row.findElement(By.xpath("//*[local-name()='svg' and contains(@class,'tabler-icon') and " +
-//                "contains(@class,'tabler-icon-dots-vertical')]"));
-//        actionMenu.click();
-
-        // Wait for "Edit Configuration" menu item to be visible
-//        WebElement editConfigOption = wait.until(ExpectedConditions.elementToBeClickable(
-//                By.xpath("//div[contains(@class,'mantine-Menu-itemLabel') and normalize-space(.)='Edit Configuration']")
-//        ));
-//
-//        editConfigOption.click();
-//    }
-
-
+    // Wait for "Edit Configuration" menu item to be visible
+    // WebElement editConfigOption =
+    // wait.until(ExpectedConditions.elementToBeClickable(
+    // By.xpath("//div[contains(@class,'mantine-Menu-itemLabel') and
+    // normalize-space(.)='Edit Configuration']")
+    // ));
+    //
+    // editConfigOption.click();
+    // }
 
     // Select associated processes dynamically
     public void selectAssociatedProcesses(List<String> processNames) {
@@ -231,7 +240,8 @@ public class WorkflowsPage {
                 input.clear();
                 input.sendKeys(processName);
 
-                By optionLocator = By.xpath("//div[@role='option']//span[normalize-space()=" + quoteXpath(processName) + "]");
+                By optionLocator = By
+                        .xpath("//div[@role='option']//span[normalize-space()=" + quoteXpath(processName) + "]");
                 WebElement option = wait.waitForClickability(optionLocator);
 
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", option);
@@ -243,7 +253,8 @@ public class WorkflowsPage {
                 }
 
                 // confirm selection visible (chip/tag)
-                By selectedTag = By.xpath("//div[contains(@class,'mantine-MultiSelect-value')]//div[normalize-space()=" + quoteXpath(processName) + "]");
+                By selectedTag = By.xpath("//div[contains(@class,'mantine-MultiSelect-value')]//div[normalize-space()="
+                        + quoteXpath(processName) + "]");
                 wait.waitForVisibility(selectedTag);
 
                 Thread.sleep(200); // small stability pause
@@ -264,7 +275,8 @@ public class WorkflowsPage {
             String[] parts = text.split("'");
             StringBuilder sb = new StringBuilder("concat(");
             for (int i = 0; i < parts.length; i++) {
-                if (i > 0) sb.append(", \"'\", ");
+                if (i > 0)
+                    sb.append(", \"'\", ");
                 sb.append("'").append(parts[i]).append("'");
             }
             sb.append(")");
